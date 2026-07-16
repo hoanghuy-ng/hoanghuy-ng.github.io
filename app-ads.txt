@@ -1,0 +1,18 @@
+# Authorized Sellers for Apps — Assetly
+#
+# ĐỐI CHIẾU LẠI trước khi publish. Publisher ID dưới đây tôi đọc từ ảnh chụp
+# màn hình AdMob của bạn, không phải copy từ console. Hai chuỗi trong ảnh đều
+# chứa `pub-7592835339618170` nên hai lần đọc khớp nhau, nhưng sai một chữ số
+# là AdMob crawl thấy file hợp lệ mà không khớp tài khoản, rồi báo lỗi không
+# chỉ ra chỗ sai. Mở AdMob → Apps → View all apps → app-ads.txt →
+# "How to set up app-ads.txt" → so snippet với dòng cuối file này.
+#
+# File này PHẢI nằm ở gốc domain: https://hoanghuy-ng.github.io/app-ads.txt
+# Không phải .../Assetly/app-ads.txt — AdMob chỉ crawl ở gốc. Xem
+# website/README.md, mục "Vì sao KHÔNG publish từ repo hoanghuy-ng/Assetly".
+#
+# Chỉ verify được SAU khi app đã live trên Play và ô "Developer website" trong
+# store listing đã khai — AdMob tìm file này qua đó. Crawl mất tới 24 giờ.
+# `scripts/publish_website.sh` sẽ tự bỏ qua file này nếu còn placeholder.
+
+google.com, pub-7592835339618170, DIRECT, f08c47fec0942fa0
