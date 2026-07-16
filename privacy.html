@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách quyền riêng tư — Assetly</title>
+<meta name="description" content="Chính sách quyền riêng tư của Assetly: dữ liệu tài chính nằm trên máy bạn, không có tài khoản, không có máy chủ của chúng tôi.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← Assetly</a></p>
+
+  <h1>Chính sách quyền riêng tư</h1>
+  <p class="meta">Cập nhật lần cuối: 10/07/2026 · Áp dụng cho Assetly trên Android và iOS</p>
+
+  <p class="lead">
+    Assetly là app quản lý tài sản cá nhân chạy trên máy bạn. Chúng tôi không có
+    máy chủ, không có tài khoản người dùng, và không thu thập dữ liệu tài chính
+    của bạn.
+  </p>
+  <p>
+    Nhưng "không thu thập" không có nghĩa là "không có gì rời khỏi máy". Trang
+    này nói chính xác cái gì có, cái gì không.
+  </p>
+
+  <h2>Tóm tắt</h2>
+  <table>
+    <thead>
+      <tr><th>Dữ liệu</th><th>Rời khỏi máy bạn?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Số dư, số lượng, giá vốn</td><td class="no">Không bao giờ</td></tr>
+      <tr><td>Giao dịch, ghi chú, tên tài khoản</td><td class="no">Không bao giờ</td></tr>
+      <tr><td>Tên và ảnh đại diện của bạn</td><td class="no">Không bao giờ</td></tr>
+      <tr><td>Mã PIN, vân tay / khuôn mặt</td><td class="no">Không bao giờ</td></tr>
+      <tr><td>Kế hoạch, quy tắc, nhắc nhở</td><td class="no">Không bao giờ</td></tr>
+      <tr><td><strong>Mã chứng khoán / coin bạn nắm</strong></td><td class="yes">Có — gửi tới dịch vụ giá</td></tr>
+      <tr><td><strong>Địa chỉ IP</strong></td><td class="yes">Có — dịch vụ giá và quảng cáo thấy</td></tr>
+      <tr><td><strong>Mã quảng cáo của thiết bị</strong></td><td class="yes">Có — chỉ khi bạn dùng bản miễn phí</td></tr>
+      <tr><td><strong>Lịch sử mua gói trả phí</strong></td><td class="yes">Có — Google Play / App Store giữ</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1. Dữ liệu tài chính của bạn</h2>
+  <p>
+    Mọi thứ bạn nhập vào Assetly — tài khoản tiền, sổ tiết kiệm, chứng khoán,
+    crypto, vàng, tài sản tự khai, giao dịch, ghi chú, kế hoạch — được lưu trong
+    một cơ sở dữ liệu <strong>mã hoá bằng SQLCipher (AES-256)</strong> nằm trên
+    thiết bị của bạn.
+  </p>
+  <p>
+    Khoá mã hoá được sinh ngẫu nhiên trên máy bạn và cất trong Keychain (iOS)
+    hoặc EncryptedSharedPreferences (Android). Chúng tôi không có bản sao của
+    khoá đó. Nếu bạn mất thiết bị và không có bản sao lưu, chúng tôi
+    <strong>không thể</strong> khôi phục dữ liệu cho bạn — vì chúng tôi chưa bao
+    giờ có nó.
+  </p>
+  <p>
+    Assetly không có máy chủ. Không có tài khoản để đăng nhập. Không có gì để
+    đồng bộ.
+  </p>
+
+  <h2>2. Cập nhật giá — chỗ dữ liệu rời khỏi máy</h2>
+  <p>
+    Đây là phần quan trọng nhất của trang này, và là phần dễ bị nói lấp liếm
+    nhất.
+  </p>
+  <p>
+    Để hiện giá trị hiện tại của chứng khoán, crypto và vàng, Assetly gọi tới các
+    dịch vụ giá công khai. <strong>Khi làm vậy, app gửi đi mã của tài sản bạn
+    đang nắm.</strong> Ví dụ: nếu bạn có cổ phiếu HPG, app gửi chuỗi "HPG" tới
+    dịch vụ giá chứng khoán. Nếu bạn có Bitcoin, app gửi "BTC".
+  </p>
+  <p>
+    Các dịch vụ đó, và nhà mạng của bạn, vì thế có thể biết <em>bạn nắm những mã
+    nào</em>. Họ <strong>không</strong> biết bạn nắm bao nhiêu, mua giá nào, hay
+    tổng tài sản của bạn là bao nhiêu — những con số đó không bao giờ được gửi
+    đi.
+  </p>
+  <p>Các dịch vụ Assetly gọi tới:</p>
+  <ul class="apis">
+    <li><code>api.binance.com</code> — giá crypto</li>
+    <li><code>api.coingecko.com</code> — giá crypto</li>
+    <li><code>dchart-api.vndirect.com.vn</code> — giá chứng khoán Việt Nam</li>
+    <li><code>apipubaws.tcbs.com.vn</code> — giá chứng khoán Việt Nam</li>
+    <li><code>edge-api.pnj.io</code> — giá vàng</li>
+    <li><code>giavang.org</code> — giá vàng</li>
+    <li><code>open.er-api.com</code> — tỷ giá USD/VND</li>
+  </ul>
+  <p>
+    Assetly không có thoả thuận nào với các dịch vụ này. Chúng tôi chỉ gọi API
+    công khai của họ, như một trình duyệt. Dữ liệu bạn gửi tới họ chịu chính sách
+    riêng tư của họ, không phải của chúng tôi.
+  </p>
+  <p class="note">
+    <strong>Khi nào nó chạy:</strong> lần đầu bạn mở Trang chủ trong mỗi phiên,
+    và mỗi lần bạn kéo xuống để làm mới ở Trang chủ, Giao dịch, Tài sản, Kế
+    hoạch hay Báo cáo. Tỷ giá USD/VND thì được hỏi ở mọi lần đồng bộ, kể cả khi
+    bạn không nắm tài sản ngoại tệ nào.
+  </p>
+  <p class="warn">
+    <strong>Hiện chưa có cách tắt việc này.</strong> Nói thẳng ra vì đây là chỗ
+    dễ hứa hão: bạn nhập giá bằng tay ở màn "Cập nhật giá" được, nhưng làm vậy
+    <em>không</em> ngăn app hỏi giá — lần đồng bộ sau vẫn gửi mã đó đi, và vẫn
+    ghi đè lên giá bạn vừa nhập. Cách duy nhất hiện nay để không có request nào
+    là tắt mạng.
+  </p>
+
+  <h2>3. Quảng cáo</h2>
+  <p>
+    Bản miễn phí của Assetly hiển thị quảng cáo qua <strong>Google AdMob</strong>.
+  </p>
+  <p>SDK quảng cáo của Google có thể thu thập:</p>
+  <ul>
+    <li>Địa chỉ IP</li>
+    <li>Mã quảng cáo của thiết bị (Android Advertising ID)</li>
+    <li>Thông tin tương tác với quảng cáo và thông tin chẩn đoán</li>
+  </ul>
+  <p>
+    <strong>SDK quảng cáo không đọc được dữ liệu trong app.</strong> Nó không
+    thấy số dư, giao dịch, hay tài sản của bạn. Nó chạy trong cùng một app nhưng
+    không có đường nào tới cơ sở dữ liệu đã mã hoá.
+  </p>
+  <p>
+    Nếu bạn mua gói trả phí, <strong>app ngừng gửi mọi yêu cầu quảng cáo</strong>
+    — không tải, không hiển thị, không gửi gì đi. Nói chính xác: SDK vẫn nằm
+    trong app (Android nạp nó trước khi app kịp chạy dòng code nào, và không có
+    cách nào ngăn), nhưng nó không được khởi tạo và không thực hiện request nào.
+  </p>
+  <p>
+    Chính sách riêng tư của Google:
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.
+    Bạn có thể đặt lại hoặc xoá mã quảng cáo trong Cài đặt của thiết bị.
+  </p>
+  <p class="note">
+    <strong>Người dùng ở EEA / Anh:</strong> Assetly hiện form đồng ý của Google
+    trước khi có bất kỳ quảng cáo nào. Bạn đổi lựa chọn được bất cứ lúc nào tại
+    Cài đặt → mục "Gỡ quảng cáo" → <strong>Tuỳ chọn quảng cáo</strong>. Hàng này
+    chỉ hiện với người ở vùng Google bắt buộc lấy đồng ý; ở nơi khác nó mở ra một
+    form trống, nên app không hiện nó.
+  </p>
+
+  <h2>4. Mua trong ứng dụng</h2>
+  <p>
+    Nếu bạn mua gói gỡ quảng cáo, giao dịch được xử lý bởi <strong>Google Play</strong>
+    hoặc <strong>App Store</strong>. Assetly không bao giờ thấy thông tin thanh
+    toán của bạn — không số thẻ, không tên, không địa chỉ.
+  </p>
+  <p>
+    App chỉ hỏi cửa hàng một câu: "người này đã mua chưa?", và lưu câu trả lời
+    (có/không, kèm mốc thời gian) trên máy bạn. Không có gì được gửi tới chúng
+    tôi, vì không có "chúng tôi" nào để gửi.
+  </p>
+
+  <h2>5. Quyền app xin, và vì sao</h2>
+  <table>
+    <thead><tr><th>Quyền</th><th>Dùng để làm gì</th></tr></thead>
+    <tbody>
+      <tr><td>Internet</td><td>Cập nhật giá, quảng cáo, mua trong ứng dụng</td></tr>
+      <tr><td>Vân tay / Face ID</td><td>Mở khoá app. Sinh trắc học không rời khỏi thiết bị — app chỉ nhận "đúng" hoặc "sai" từ hệ điều hành</td></tr>
+      <tr><td>Thông báo</td><td>Nhắc sổ tiết kiệm đáo hạn. Tất cả tạo trên máy, không có push server</td></tr>
+      <tr><td>Chạy sau khi khởi động lại máy (chỉ Android)</td><td>Đặt lại lịch nhắc đáo hạn. Khởi động lại máy là Android xoá sạch lịch hẹn giờ; không có quyền này thì nhắc nhở của bạn im lặng biến mất. App không chạy nền và không làm gì khác vào lúc đó</td></tr>
+      <tr><td>Ảnh / Máy ảnh</td><td>Chọn ảnh đại diện. Ảnh nằm trên máy bạn</td></tr>
+      <tr><td>Bộ nhớ (chỉ Android 9 trở xuống)</td><td>Ghi file sao lưu vào thư mục Download. Từ Android 10 app không xin quyền này nữa</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Assetly <strong>không</strong> xin quyền danh bạ, vị trí, tin nhắn, lịch sử
+    cuộc gọi, hay danh sách app đã cài.
+  </p>
+
+  <h2>6. Sao lưu — đọc kỹ phần này</h2>
+  <p>
+    Assetly cho phép xuất toàn bộ dữ liệu ra một file <code>.json</code>, và tự
+    sao lưu vào thư mục Download (Android) hoặc Files → Assetly (iPhone) theo chu
+    kỳ bạn chọn.
+  </p>
+  <p class="warn">
+    <strong>File sao lưu KHÔNG được mã hoá.</strong> Cơ sở dữ liệu trong app thì
+    có, file xuất ra thì không. Bất kỳ ai mở được file đó — một app khác có quyền
+    đọc bộ nhớ, hay bất kỳ ai cầm máy bạn — đều đọc được toàn bộ số dư và giao
+    dịch của bạn.
+  </p>
+  <p>
+    Đây là đánh đổi có chủ đích: một file mã hoá mà bạn không giải mã được khi
+    app đã mất thì không phải bản sao lưu. Nhưng nó có nghĩa là bạn nên giữ file
+    đó ở nơi riêng tư, và cân nhắc trước khi gửi nó qua chat hay email.
+  </p>
+
+  <h2>7. Trẻ em</h2>
+  <p>
+    Assetly không dành cho trẻ em và không chủ đích thu thập dữ liệu của người
+    dưới 13 tuổi (hoặc độ tuổi tối thiểu theo luật nơi bạn ở).
+  </p>
+
+  <h2>8. Xoá dữ liệu</h2>
+  <p>
+    Vì chúng tôi không giữ dữ liệu của bạn, không có gì để yêu cầu chúng tôi xoá.
+  </p>
+  <p>Để xoá dữ liệu trên máy bạn:</p>
+  <ul>
+    <li><strong>Trong app:</strong> Cài đặt → Dữ liệu → Xoá toàn bộ dữ liệu.</li>
+    <li><strong>Gỡ app:</strong> xoá cơ sở dữ liệu và khoá mã hoá.</li>
+    <li><strong>File sao lưu</strong> trong thư mục Download <em>không</em> bị xoá khi gỡ app — đó là mục đích của chúng. Bạn phải tự xoá.</li>
+  </ul>
+  <p>
+    Với dữ liệu Google đã thu qua AdMob: xem
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">chính sách của Google</a>.
+    Với lịch sử mua: liên hệ Google Play hoặc Apple.
+  </p>
+
+  <h2>9. Thay đổi</h2>
+  <p>
+    Nếu chính sách này thay đổi, ngày ở đầu trang sẽ đổi theo. Thay đổi nào ảnh
+    hưởng thật tới dữ liệu của bạn sẽ được nói trong ghi chú phiên bản trên cửa
+    hàng, không giấu ở đây.
+  </p>
+
+  <h2>10. Liên hệ</h2>
+  <p>
+    <a href="mailto:hoanghuy.ng0312@gmail.com">hoanghuy.ng0312@gmail.com</a>
+  </p>
+
+  <hr>
+  <p class="meta">
+    Assetly · <a href="terms.html">Điều khoản sử dụng</a>
+  </p>
+</main>
+</body>
+</html>
